@@ -1,121 +1,71 @@
 {
- "_note": "Policy eras (shaded bands) and events (markers). Edit by hand; add a source to each event.",
- "eras": [
-  {
-   "start": 1957,
-   "end": 1965,
-   "label": "Guided Democracy"
-  },
-  {
-   "start": 1966,
-   "end": 1997,
-   "label": "New Order"
-  },
-  {
-   "start": 1998,
-   "end": 2003,
-   "label": "Reformasi"
-  },
-  {
-   "start": 2004,
-   "end": 2013,
-   "label": "Yudhoyono"
-  },
-  {
-   "start": 2014,
-   "end": 2023,
-   "label": "Widodo"
-  },
-  {
-   "start": 2024,
-   "end": 2029,
-   "label": "Prabowo"
-  }
- ],
- "events": [
-  {
-   "date": "1967-01-10",
-   "type": "policy",
-   "title": "Foreign Investment Law opens the economy after the 1965-66 crisis",
-   "source": ""
-  },
-  {
-   "date": "1978-11-15",
-   "type": "policy",
-   "title": "Rupiah devalued against the US dollar",
-   "source": ""
-  },
-  {
-   "date": "1986-09-12",
-   "type": "policy",
-   "title": "Rupiah devalued after the oil price collapse",
-   "source": ""
-  },
-  {
-   "date": "1997-08-14",
-   "type": "shock",
-   "title": "Rupiah floated in the Asian financial crisis",
-   "source": ""
-  },
-  {
-   "date": "1998-05-21",
-   "type": "political",
-   "title": "Suharto resigns",
-   "source": ""
-  },
-  {
-   "date": "2001-01-01",
-   "type": "policy",
-   "title": "Decentralisation to districts takes effect",
-   "source": ""
-  },
-  {
-   "date": "2005-07-01",
-   "type": "policy",
-   "title": "Bank Indonesia adopts inflation targeting",
-   "source": ""
-  },
-  {
-   "date": "2008-09-15",
-   "type": "shock",
-   "title": "Global financial crisis",
-   "source": ""
-  },
-  {
-   "date": "2014-01-12",
-   "type": "policy",
-   "title": "Ban on raw mineral ore exports",
-   "source": ""
-  },
-  {
-   "date": "2020-01-01",
-   "type": "policy",
-   "title": "Nickel ore export ban takes effect",
-   "source": ""
-  },
-  {
-   "date": "2020-03-02",
-   "type": "shock",
-   "title": "First COVID-19 cases confirmed",
-   "source": ""
-  },
-  {
-   "date": "2020-11-02",
-   "type": "policy",
-   "title": "Job Creation (Omnibus) Law signed",
-   "source": ""
-  },
-  {
-   "date": "2024-10-20",
-   "type": "political",
-   "title": "Prabowo Subianto takes office",
-   "source": ""
-  },
-  {
-   "date": "2025-02-24",
-   "type": "policy",
-   "title": "Danantara sovereign wealth fund launched",
-   "source": ""
-  }
- ]
+"_note": "Eras are the shaded bands on charts. Events appear in the timeline of each page listed in 'pages'; those with 'mark' are also drawn on charts. Edit by hand and give a source.",
+"eras": [
+{"start": 1830, "end": 1869, "label": "Cultivation System"},
+{"start": 1870, "end": 1900, "label": "Liberal period"},
+{"start": 1901, "end": 1941, "label": "Ethical Policy"},
+{"start": 1942, "end": 1949, "label": "War and revolution"},
+{"start": 1950, "end": 1958, "label": "Parliamentary period"},
+{"start": 1959, "end": 1965, "label": "Guided Democracy"},
+{"start": 1966, "end": 1997, "label": "New Order"},
+{"start": 1998, "end": 2003, "label": "Reformasi"},
+{"start": 2004, "end": 2013, "label": "Yudhoyono"},
+{"start": 2014, "end": 2023, "label": "Widodo"},
+{"start": 2024, "end": 2029, "label": "Prabowo"}
+],
+"events": [
+{"date": "1602", "type": "political", "title": "Dutch East India Company (VOC) founded", "source": "Dick et al. (2002)", "pages": ["colonial"]},
+{"date": "1619", "type": "political", "title": "VOC makes Batavia, now Jakarta, its headquarters", "source": "Dick et al. (2002)", "pages": ["colonial"]},
+{"date": "1799", "type": "political", "title": "VOC dissolved; the Dutch state takes over its territories", "source": "Dick et al. (2002)", "pages": ["colonial"]},
+{"date": "1830", "type": "policy", "title": "Cultivation System obliges Javanese villages to grow export crops", "source": "Booth (1998)", "pages": ["colonial"]},
+{"date": "1870", "type": "policy", "title": "Agrarian Law opens land to private plantations", "source": "Booth (1998)", "pages": ["colonial"]},
+{"date": "1901", "type": "policy", "title": "Ethical Policy promises irrigation, education and resettlement", "source": "Booth (1998)", "pages": ["colonial"]},
+{"date": "1928-10-28", "type": "political", "title": "Youth Pledge: one country, one nation, one language", "source": "Vickers (2013)", "pages": ["colonial"]},
+{"date": "1942-03", "type": "shock", "title": "Japanese occupation begins", "source": "Vickers (2013)", "pages": ["colonial"]},
+{"date": "1945-08-17", "type": "political", "title": "Sukarno and Hatta declare independence", "source": "Vickers (2013)", "pages": ["colonial"]},
+{"date": "1949-12-27", "type": "political", "title": "The Netherlands transfers sovereignty", "source": "Vickers (2013)", "pages": ["colonial", "neworder"]},
+{"date": "1957-12", "type": "policy", "title": "Takeover of Dutch companies begins; many become state enterprises", "source": "Thee (2012)", "pages": ["neworder"]},
+{"date": "1959-07-05", "type": "political", "title": "Guided Democracy: Sukarno restores the 1945 Constitution by decree", "source": "Vickers (2013)", "pages": ["neworder"]},
+{"date": "1965-08", "type": "policy", "title": "Indonesia withdraws from the IMF and World Bank", "source": "Thee (2012)", "pages": ["neworder"]},
+{"date": "1965-10", "type": "shock", "title": "Failed coup is followed by mass killings and the rise of Suharto", "source": "Vickers (2013)", "pages": ["neworder"]},
+{"date": "1967-01-10", "type": "policy", "title": "Foreign Investment Law reopens the economy to foreign capital", "source": "Law 1/1967", "pages": ["neworder", "resources"], "mark": true},
+{"date": "1967-02", "type": "policy", "title": "Donor group IGGI formed to coordinate aid and debt relief", "source": "Thee (2012)", "pages": ["neworder"]},
+{"date": "1973-10", "type": "shock", "title": "First oil price shock starts Indonesia's oil boom", "source": "Hill (2000)", "pages": ["neworder", "resources"]},
+{"date": "1975", "type": "shock", "title": "Debt crisis at the state oil company Pertamina", "source": "Hill (2000)", "pages": ["neworder", "resources"]},
+{"date": "1978-11-15", "type": "policy", "title": "Rupiah devalued against the US dollar", "source": "Hill (2000)", "pages": ["neworder"], "mark": true},
+{"date": "1984", "type": "policy", "title": "Rice self-sufficiency achieved", "source": "Timmer (2004)", "pages": ["agriculture", "neworder"]},
+{"date": "1986-09-12", "type": "policy", "title": "Rupiah devalued after the oil price collapse; export-led reforms follow", "source": "Hill (2000)", "pages": ["neworder"], "mark": true},
+{"date": "1997-07-02", "type": "shock", "title": "Thailand floats the baht; the Asian financial crisis begins", "source": "Hill (1999)", "pages": ["crisis"]},
+{"date": "1997-08-14", "type": "shock", "title": "Rupiah floated", "source": "Hill (1999)", "pages": ["crisis"], "mark": true},
+{"date": "1997-10-31", "type": "policy", "title": "First agreement with the IMF", "source": "IMF Independent Evaluation Office (2003)", "pages": ["crisis"]},
+{"date": "1997-11-01", "type": "shock", "title": "Sixteen banks closed without a full deposit guarantee; bank runs follow", "source": "IMF Independent Evaluation Office (2003)", "pages": ["crisis"]},
+{"date": "1998-01-27", "type": "policy", "title": "Blanket bank guarantee; bank restructuring agency IBRA created", "source": "IMF Independent Evaluation Office (2003)", "pages": ["crisis"]},
+{"date": "1998-05-21", "type": "political", "title": "Suharto resigns after 32 years; Habibie takes office", "source": "Aspinall (2005)", "pages": ["crisis", "neworder"], "mark": true},
+{"date": "1999-05", "type": "policy", "title": "Decentralisation laws and central bank independence passed", "source": "Laws 22, 23 and 25/1999", "pages": ["crisis", "decentral", "macro"]},
+{"date": "1999-06-07", "type": "political", "title": "First free election since 1955", "source": "Aspinall (2005)", "pages": ["crisis"]},
+{"date": "2001-01-01", "type": "policy", "title": "'Big bang' decentralisation takes effect, mainly to districts", "source": "Laws 22 and 25/1999", "pages": ["decentral"], "mark": true},
+{"date": "2002-12", "type": "policy", "title": "Corruption Eradication Commission (KPK) established by law", "source": "Law 30/2002", "pages": ["institutions"]},
+{"date": "2003-04", "type": "policy", "title": "Budget rules: deficit up to 3% and public debt up to 60% of GDP", "source": "Law 17/2003", "pages": ["macro", "crisis"]},
+{"date": "2005-06", "type": "political", "title": "First direct elections of regional heads", "source": "Law 32/2004", "pages": ["decentral"]},
+{"date": "2005-07-01", "type": "policy", "title": "Bank Indonesia adopts inflation targeting", "source": "Bank Indonesia", "pages": ["macro"], "mark": true},
+{"date": "2005-08-15", "type": "political", "title": "Helsinki agreement ends the conflict in Aceh", "source": "Helsinki MoU (2005); Law 11/2006", "pages": ["decentral"]},
+{"date": "2008-09-15", "type": "shock", "title": "Global financial crisis", "source": "", "pages": ["macro"], "mark": true},
+{"date": "2009-01", "type": "policy", "title": "Mining Law requires processing of minerals at home", "source": "Law 4/2009", "pages": ["resources"]},
+{"date": "2014-01-12", "type": "policy", "title": "Ban on raw mineral ore exports", "source": "Law 4/2009", "pages": ["resources"], "mark": true},
+{"date": "2014-01-15", "type": "policy", "title": "Village Law gives villages their own transfers from 2015", "source": "Law 6/2014", "pages": ["decentral", "agriculture"]},
+{"date": "2014-09-30", "type": "policy", "title": "Mining, forestry and senior schools move from districts to provinces", "source": "Law 23/2014", "pages": ["decentral", "resources"]},
+{"date": "2015-01-01", "type": "policy", "title": "Petrol subsidy largely removed", "source": "Hill and Negara (2019)", "pages": ["macro"]},
+{"date": "2019-09-17", "type": "policy", "title": "Revised law curbs the powers of the KPK", "source": "Law 19/2019", "pages": ["institutions"]},
+{"date": "2020-01-01", "type": "policy", "title": "Nickel ore export ban takes effect", "source": "Ministry of Energy Regulation 11/2019", "pages": ["resources", "industry"], "mark": true},
+{"date": "2020-03-02", "type": "shock", "title": "First COVID-19 cases confirmed", "source": "", "pages": ["macro", "people"], "mark": true},
+{"date": "2020-11-02", "type": "policy", "title": "Job Creation (Omnibus) Law signed", "source": "Law 11/2020", "pages": ["industry", "institutions", "decentral"]},
+{"date": "2022-01-05", "type": "policy", "title": "New law on fiscal relations between the centre and regions", "source": "Law 1/2022", "pages": ["decentral"]},
+{"date": "2022-11", "type": "policy", "title": "Four new Papuan provinces complete the total of 38", "source": "Laws 14 to 16 and 29/2022", "pages": ["decentral"]},
+{"date": "2024-10-20", "type": "political", "title": "Prabowo Subianto takes office", "source": "", "pages": ["macro"], "mark": true},
+{"date": "2025-02-24", "type": "policy", "title": "Danantara launched to hold state enterprises", "source": "Law 1/2025", "pages": ["macro", "institutions"]},
+{"date": "2025-09-23", "type": "policy", "title": "2026 budget cuts transfers to regions to about Rp693 trillion", "source": "CNN Indonesia", "pages": ["decentral", "macro"], "url": "https://www.cnnindonesia.com/ekonomi/20250918143107-532-1275099/redam-gejolak-purbaya-tambah-pagu-transfer-ke-daerah-jadi-rp693-t/amp"},
+{"date": "2026-02-05", "type": "policy", "title": "Moody's lowers the rating outlook to negative; Fitch follows in March", "source": "Bank Indonesia", "pages": ["macro"], "url": "https://www.bi.go.id/en/iru/economic-market-data/Pages/Moody's-Affirmed-the-Republic-of-Indonesia's-Sovereign-Credit-Rating-at-Baa2,-Outlook-Revised-to-Negative.aspx"},
+{"date": "2026-06-04", "type": "policy", "title": "Financial-sector law adds jobs and growth to Bank Indonesia's mandate", "source": "The Jakarta Post", "pages": ["macro", "institutions"], "url": "https://www.thejakartapost.com/business/2026/06/04/bi-gets-job-creation-mandate-under-newly-passed-law"},
+{"date": "2026-07-27", "type": "political", "title": "Bank Indonesia governor Perry Warjiyo resigns", "source": "Bank Indonesia", "pages": ["macro"], "url": "https://www.bi.go.id/en/publikasi/ruang-media/news-release/Pages/sp_2814626.aspx"}
+]
 }

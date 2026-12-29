@@ -2,18 +2,36 @@
 import { card, lineChart, barChart, stackedBars, heatmap, empty, fmt } from "./charts.js";
 import home from "./sections/home.js";
 import current from "./sections/current.js";
-import longrun from "./sections/longrun.js";
 import growth from "./sections/growth.js";
+import longrun from "./sections/longrun.js";
 import trade from "./sections/trade.js";
-import resources from "./sections/resources.js";
-import people from "./sections/people.js";
+import colonial from "./sections/colonial.js";
+import neworder from "./sections/neworder.js";
+import crisis from "./sections/crisis.js";
+import decentral from "./sections/decentral.js";
 import macro from "./sections/macro.js";
+import institutions from "./sections/institutions.js";
+import resources from "./sections/resources.js";
+import agriculture from "./sections/agriculture.js";
+import industry from "./sections/industry.js";
+import people from "./sections/people.js";
+import climate from "./sections/climate.js";
 import methods from "./sections/methods.js";
 import download from "./sections/download.js";
 
 const SITE = "Indonesian Economic Observatory";
-const SECTIONS = [home, current, longrun, growth, trade, resources, people, macro, methods, download];
-const NAMES = { IDN: "Indonesia", MYS: "Malaysia", THA: "Thailand", PHL: "Philippines", VNM: "Vietnam", SGP: "Singapore", IND: "India", CHN: "China" };
+// The menu: parts, each with its pages. A part with one page has no second row.
+export const PARTS = [
+  { title: "Home", pages: [home] },
+  { title: "Overview", pages: [current, growth, longrun, trade] },
+  { title: "History", pages: [colonial, neworder, crisis] },
+  { title: "Institutions & policy", pages: [decentral, macro, institutions] },
+  { title: "Sectors", pages: [resources, agriculture, industry] },
+  { title: "Challenges", pages: [people, climate] },
+  { title: "Data & methods", pages: [methods, download] },
+];
+const SECTIONS = PARTS.flatMap(p => p.pages);
+const NAMES = { IDN: "Indonesia", MYS: "Malaysia", THA: "Thailand", PHL: "Philippines", VNM: "Vietnam", SGP: "Singapore", IND: "India", CHN: "China", NLD: "Netherlands", JPN: "Japan" };
 
 function xOf(period) {
   const y = +period.slice(0, 4);
@@ -52,17 +70,17 @@ async function load() {
 function makeCtx(D) {
   const cache = {};
   const ctx = {
-    ...D, card, lineChart, barChart, stackedBars, heatmap, empty, fmt, NAMES,
+    ...D, PARTS, card, lineChart, barChart, stackedBars, heatmap, empty, fmt, NAMES,
     get: (id, geo = "IDN") => D.byKey.get(id + "|" + geo) || [],
     latest: (id, geo = "IDN") => ctx.get(id, geo).at(-1) || null,
     bands: () => D.events.eras,
-    eventMarks: () => D.events.events.map(e => ({ x: xOf(e.date.slice(0, 7)), title: `${e.date.slice(0, 7)} · ${e.title}` })),
+    eventMarks: () => D.events.events.filter(e => e.mark).map(e => ({ x: xOf(e.date.slice(0, 7)), title: `${e.date.slice(0, 7)} · ${e.title}` })),
     source: ids => "Source: " + [...new Set(ids.map(i => D.ind[i]).filter(Boolean).map(s => s.source === "WDI" ? "World Bank WDI" : `${s.origin}${s.source === "SEASC" ? ", via SEASC" : ""}`))].join("; ") + ".",
     // One indicator across economies, or several indicators for Indonesia.
-    line(parent, { title, ids, names, geos = ["IDN"], subtitle, note = "", bands, events, from, wide, zero }) {
+    line(parent, { title, ids, names, geos = ["IDN"], subtitle, note = "", bands, events, from, to, wide, zero }) {
       const unit = D.ind[ids[0]].unit;
       const c = card(parent, { title, subtitle: subtitle ?? unit, note: `${note} ${ctx.source(ids)}`.trim(), wide });
-      const cut = p => !from || p.x >= from;
+      const cut = p => (!from || p.x >= from) && (!to || p.x < to + 1);
       const series = ids.length > 1
         ? ids.map((id, i) => ({ name: names ? names[i] : D.ind[id].label, points: ctx.get(id).filter(cut) }))
         : geos.map(g => ({ name: NAMES[g], points: ctx.get(ids[0], g).filter(cut) }));
@@ -76,6 +94,8 @@ function makeCtx(D) {
       c.querySelector(".btns").hidden = true;
       return c;
     },
+    // Other files in data/, loaded on demand.
+    csv: f => cache["/" + f] ||= grab("data/" + f, "text").then(parseCSV).catch(() => []),
     // Files synced from SEASC, loaded on demand; null or [] if missing.
     seasc: f => cache[f] ||= f.endsWith(".csv")
       ? grab("data/seasc/" + f, "text").then(parseCSV).catch(() => [])
@@ -93,7 +113,12 @@ async function main() {
   const route = () => {
     const [id, ...rest] = (location.hash.slice(1) || "home").split("/");
     const sec = SECTIONS.find(s => s.id === id) || home;
-    document.getElementById("nav").innerHTML = SECTIONS.map(s => `<a href="#${s.id}" class="${s === sec ? "on" : ""}">${s.title}</a>`).join("");
+    const part = PARTS.find(p => p.pages.includes(sec)), a = (s, text, on) => `<a href="#${s.id}" class="${on ? "on" : ""}">${text}</a>`;
+    document.getElementById("nav").innerHTML = PARTS.map(p => a(p.pages[0], p.title, p === part)).join("");
+    const sub = document.getElementById("subnav");
+    sub.innerHTML = part.pages.length > 1 ? part.pages.map(s => a(s, s.title, s === sec)).join("") : "";
+    sub.parentElement.hidden = part.pages.length < 2;
+    document.querySelectorAll("nav a.on").forEach(e => { const n = e.parentElement; if (n.scrollWidth > n.clientWidth) n.scrollLeft = e.offsetLeft - n.offsetLeft - 20; });
     document.title = (sec === home ? "" : sec.title + " · ") + SITE;
     // A fresh container per visit, so a slow section cannot write into the next one.
     const box = document.createElement("div");

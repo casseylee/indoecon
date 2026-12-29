@@ -21,7 +21,7 @@ DROP = {"BRN", "KHM", "LAO", "MMR", "TLS"}
 FILES = ["series.csv", "indicators.json", "breaks.json", "turning_points.json", "growth_accounting.csv",
          "sector_growth.csv", "demand_contrib.csv", "potential.csv", "trade_composition.csv",
          "trade_top_partners.csv", "ext_fdi.csv", "min_trade.csv", "min_production.json", "min_policy.json",
-         "min_plants.json", "ev_plants.json", "wpp_projections.csv", "hf_q.csv", "fx_monthly.csv"]
+         "min_plants.json", "ev_plants.json", "wpp_projections.csv", "hf_q.csv", "fx_monthly.csv", "tp_external.csv", "disasters.json", "vdem_sea.csv"]
 
 
 def read(f):

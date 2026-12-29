@@ -8,10 +8,11 @@ export default {
     main.innerHTML = `
       <section class="hero"><div>
         <h2>How Indonesia's economy is changing</h2>
-        <p class="lede">Long-run and current data on Southeast Asia's largest economy: the sources of its growth, the shift from farms to factories and services, its trade, its minerals and its people. Updated automatically from international sources.</p>
-        <p class="chips">${[["current", "Current conditions"], ["longrun", "Long-run change"], ["growth", "Growth"], ["resources", "Minerals & energy"], ["people", "People"]].map(([s, l]) => `<a class="chip" href="#${s}">${l}</a>`).join("")}</p>
+        <p class="lede">Long-run and current data on Southeast Asia's largest economy: its history, its institutions and policies, its main sectors, and the challenges ahead. Data are updated automatically from international sources.</p>
+        <p class="chips">${[["current", "Current conditions"], ["longrun", "Long-run change"], ["growth", "Growth"], ["resources", "Resources"], ["people", "Inequality"]].map(([s, l]) => `<a class="chip" href="#${s}">${l}</a>`).join("")}</p>
       </div><div id="hero"></div></section>
       <h2 class="h">The economy now</h2><div class="tiles">${pulse}</div>
+      <h2 class="h">Explore by topic</h2><div class="parts">${ctx.PARTS.filter(p => p.pages.some(s => s.blurb)).map(p => `<div class="card"><h3>${p.title}</h3>${p.pages.map(s => `<a href="#${s.id}">${s.title}<small>${s.blurb}</small></a>`).join("")}</div>`).join("")}</div>
       <h2 class="h">Key findings <small>computed from the latest data</small></h2><div class="findings" id="findings"></div>
       <h2 class="h">Long-run picture</h2><div class="grid" id="anchor"></div>`;
     ctx.line(main.querySelector("#hero"), { title: "Real GDP growth since 1961", ids: ["NY.GDP.MKTP.KD.ZG"], bands: true, events: true, subtitle: "% a year; shading marks political eras, lines mark major events" });

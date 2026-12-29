@@ -27,7 +27,10 @@
   "ev_plants.json",
   "wpp_projections.csv",
   "hf_q.csv",
-  "fx_monthly.csv"
+  "fx_monthly.csv",
+  "tp_external.csv",
+  "disasters.json",
+  "vdem_sea.csv"
  ],
  "failed": []
 }
