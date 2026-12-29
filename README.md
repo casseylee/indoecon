@@ -1,4 +1,4 @@
-# Indonesian Economic Observatory
+# Indonesia Economic Observatory
 
 Public site at [indoecon.org](https://indoecon.org). A live observatory on the Indonesian economy, built like
 [seasc.org](https://seasc.org) and [myecons.com](https://myecons.com): a static site served by GitHub Pages, with no

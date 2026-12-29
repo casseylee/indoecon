@@ -19,7 +19,7 @@ import climate from "./sections/climate.js";
 import methods from "./sections/methods.js";
 import download from "./sections/download.js";
 
-const SITE = "Indonesian Economic Observatory";
+const SITE = "Indonesia Economic Observatory";
 // The menu: parts, each with its pages. A part with one page has no second row.
 export const PARTS = [
   { title: "Home", pages: [home] },
