@@ -1,0 +1,39 @@
+# Refreshes the data every Monday. Also runs by hand (Actions -> Update data -> Run workflow)
+# and when the catalogue, the manual series or a script changes.
+name: Update data
+on:
+  schedule:
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [data/indicators.json, data/manual_series.csv, "scripts/**"]
+permissions:
+  contents: write
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet pandas
+      - name: Fetch World Bank WDI
+        run: python scripts/fetch_wdi.py || echo "::warning::WDI fetch failed; keeping previous values"
+      - name: Sync Indonesian results from SEASC
+        run: python scripts/sync_seasc.py || echo "::warning::Some SEASC files failed; keeping previous copies"
+      - name: Build series.csv and meta.json
+        run: python scripts/build_series.py
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          git diff --cached --quiet || (git commit -m "Update data" && git pull --rebase && git push)

@@ -1,0 +1,107 @@
+// App shell: loads the data, builds the navigation and routes between sections.
+import { card, lineChart, barChart, stackedBars, heatmap, empty, fmt } from "./charts.js";
+import home from "./sections/home.js";
+import current from "./sections/current.js";
+import longrun from "./sections/longrun.js";
+import growth from "./sections/growth.js";
+import trade from "./sections/trade.js";
+import resources from "./sections/resources.js";
+import people from "./sections/people.js";
+import macro from "./sections/macro.js";
+import methods from "./sections/methods.js";
+import download from "./sections/download.js";
+
+const SITE = "Indonesian Economic Observatory";
+const SECTIONS = [home, current, longrun, growth, trade, resources, people, macro, methods, download];
+const NAMES = { IDN: "Indonesia", MYS: "Malaysia", THA: "Thailand", PHL: "Philippines", VNM: "Vietnam", SGP: "Singapore", IND: "India", CHN: "China" };
+
+function xOf(period) {
+  const y = +period.slice(0, 4);
+  if (period.includes("Q")) return y + (+period.slice(-1) - 1) / 4;
+  if (period.length === 7) return y + (+period.slice(5, 7) - 1) / 12;
+  return y;
+}
+
+export function parseCSV(text) {
+  const split = l => {
+    if (!l.includes('"')) return l.split(",");
+    const out = []; let cur = "", q = false;
+    for (const ch of l) { if (ch === '"') q = !q; else if (ch === "," && !q) { out.push(cur); cur = ""; } else cur += ch; }
+    out.push(cur); return out;
+  };
+  const lines = text.trim().split(/\r?\n/), head = split(lines.shift());
+  return lines.map(l => { const v = split(l); return Object.fromEntries(head.map((h, i) => [h, v[i]])); });
+}
+
+const grab = (path, as) => fetch(path, { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(path); return r[as](); });
+
+async function load() {
+  const [cat, events, csv, meta] = await Promise.all([
+    grab("data/indicators.json", "json"), grab("data/events.json", "json"), grab("data/series.csv", "text"),
+    grab("data/meta.json", "json").catch(() => null)]);
+  const byKey = new Map();
+  for (const r of parseCSV(csv)) {
+    const k = r.indicator + "|" + r.geo;
+    if (!byKey.has(k)) byKey.set(k, []);
+    byKey.get(k).push({ x: xOf(r.period), label: r.period, value: +r.value });
+  }
+  for (const a of byKey.values()) a.sort((p, q) => p.x - q.x);
+  return { cat, events, meta, byKey, ind: Object.fromEntries(cat.indicators.map(s => [s.id, s])) };
+}
+
+function makeCtx(D) {
+  const cache = {};
+  const ctx = {
+    ...D, card, lineChart, barChart, stackedBars, heatmap, empty, fmt, NAMES,
+    get: (id, geo = "IDN") => D.byKey.get(id + "|" + geo) || [],
+    latest: (id, geo = "IDN") => ctx.get(id, geo).at(-1) || null,
+    bands: () => D.events.eras,
+    eventMarks: () => D.events.events.map(e => ({ x: xOf(e.date.slice(0, 7)), title: `${e.date.slice(0, 7)} · ${e.title}` })),
+    source: ids => "Source: " + [...new Set(ids.map(i => D.ind[i]).filter(Boolean).map(s => s.source === "WDI" ? "World Bank WDI" : `${s.origin}${s.source === "SEASC" ? ", via SEASC" : ""}`))].join("; ") + ".",
+    // One indicator across economies, or several indicators for Indonesia.
+    line(parent, { title, ids, names, geos = ["IDN"], subtitle, note = "", bands, events, from, wide, zero }) {
+      const unit = D.ind[ids[0]].unit;
+      const c = card(parent, { title, subtitle: subtitle ?? unit, note: `${note} ${ctx.source(ids)}`.trim(), wide });
+      const cut = p => !from || p.x >= from;
+      const series = ids.length > 1
+        ? ids.map((id, i) => ({ name: names ? names[i] : D.ind[id].label, points: ctx.get(id).filter(cut) }))
+        : geos.map(g => ({ name: NAMES[g], points: ctx.get(ids[0], g).filter(cut) }));
+      lineChart(c, series, { unit, zero, bands: bands ? ctx.bands() : null, events: events ? ctx.eventMarks() : null, file: title.replace(/\W+/g, "_") });
+      return c;
+    },
+    // A plain table inside a card; cells are HTML strings.
+    table(parent, { title, subtitle, note, head, rows, wide }) {
+      const c = card(parent, { title, subtitle, note, wide });
+      c.querySelector(".plot").innerHTML = `<div class="scroll"><table><thead><tr>${head.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(v => `<td>${v}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+      c.querySelector(".btns").hidden = true;
+      return c;
+    },
+    // Files synced from SEASC, loaded on demand; null or [] if missing.
+    seasc: f => cache[f] ||= f.endsWith(".csv")
+      ? grab("data/seasc/" + f, "text").then(parseCSV).catch(() => [])
+      : grab("data/seasc/" + f, "json").catch(() => null),
+  };
+  return ctx;
+}
+
+async function main() {
+  const el = document.getElementById("main");
+  let D;
+  try { D = await load(); } catch (e) { el.innerHTML = `<p class="empty">The data could not be loaded. Please reload the page.</p>`; console.error(e); return; }
+  const ctx = makeCtx(D);
+  document.getElementById("refresh").textContent = D.meta ? `Data refreshed ${D.meta.last_refresh}` : "";
+  const route = () => {
+    const [id, ...rest] = (location.hash.slice(1) || "home").split("/");
+    const sec = SECTIONS.find(s => s.id === id) || home;
+    document.getElementById("nav").innerHTML = SECTIONS.map(s => `<a href="#${s.id}" class="${s === sec ? "on" : ""}">${s.title}</a>`).join("");
+    document.title = (sec === home ? "" : sec.title + " · ") + SITE;
+    // A fresh container per visit, so a slow section cannot write into the next one.
+    const box = document.createElement("div");
+    el.replaceChildren(box);
+    scrollTo(0, 0);
+    Promise.resolve(sec.render(box, ctx, rest.map(decodeURIComponent))).catch(e => { console.error(e); box.insertAdjacentHTML("beforeend", `<p class="empty">Part of this page could not be drawn.</p>`); });
+  };
+  addEventListener("hashchange", route);
+  route();
+}
+main();

@@ -1,0 +1,121 @@
+{
+ "_note": "Policy eras (shaded bands) and events (markers). Edit by hand; add a source to each event.",
+ "eras": [
+  {
+   "start": 1957,
+   "end": 1965,
+   "label": "Guided Democracy"
+  },
+  {
+   "start": 1966,
+   "end": 1997,
+   "label": "New Order"
+  },
+  {
+   "start": 1998,
+   "end": 2003,
+   "label": "Reformasi"
+  },
+  {
+   "start": 2004,
+   "end": 2013,
+   "label": "Yudhoyono"
+  },
+  {
+   "start": 2014,
+   "end": 2023,
+   "label": "Widodo"
+  },
+  {
+   "start": 2024,
+   "end": 2029,
+   "label": "Prabowo"
+  }
+ ],
+ "events": [
+  {
+   "date": "1967-01-10",
+   "type": "policy",
+   "title": "Foreign Investment Law opens the economy after the 1965-66 crisis",
+   "source": ""
+  },
+  {
+   "date": "1978-11-15",
+   "type": "policy",
+   "title": "Rupiah devalued against the US dollar",
+   "source": ""
+  },
+  {
+   "date": "1986-09-12",
+   "type": "policy",
+   "title": "Rupiah devalued after the oil price collapse",
+   "source": ""
+  },
+  {
+   "date": "1997-08-14",
+   "type": "shock",
+   "title": "Rupiah floated in the Asian financial crisis",
+   "source": ""
+  },
+  {
+   "date": "1998-05-21",
+   "type": "political",
+   "title": "Suharto resigns",
+   "source": ""
+  },
+  {
+   "date": "2001-01-01",
+   "type": "policy",
+   "title": "Decentralisation to districts takes effect",
+   "source": ""
+  },
+  {
+   "date": "2005-07-01",
+   "type": "policy",
+   "title": "Bank Indonesia adopts inflation targeting",
+   "source": ""
+  },
+  {
+   "date": "2008-09-15",
+   "type": "shock",
+   "title": "Global financial crisis",
+   "source": ""
+  },
+  {
+   "date": "2014-01-12",
+   "type": "policy",
+   "title": "Ban on raw mineral ore exports",
+   "source": ""
+  },
+  {
+   "date": "2020-01-01",
+   "type": "policy",
+   "title": "Nickel ore export ban takes effect",
+   "source": ""
+  },
+  {
+   "date": "2020-03-02",
+   "type": "shock",
+   "title": "First COVID-19 cases confirmed",
+   "source": ""
+  },
+  {
+   "date": "2020-11-02",
+   "type": "policy",
+   "title": "Job Creation (Omnibus) Law signed",
+   "source": ""
+  },
+  {
+   "date": "2024-10-20",
+   "type": "political",
+   "title": "Prabowo Subianto takes office",
+   "source": ""
+  },
+  {
+   "date": "2025-02-24",
+   "type": "policy",
+   "title": "Danantara sovereign wealth fund launched",
+   "source": ""
+  }
+ ]
+}
