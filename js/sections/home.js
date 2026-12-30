@@ -21,9 +21,9 @@ export default {
     const avg = (a, b) => { const v = g.filter(p => p.x >= a && p.x <= b).map(p => p.value); return v.reduce((s, x) => s + x, 0) / v.length; };
     if (g.length > 30) F.push(["Growth", `Growth averaged ${f(avg(1970, 1996))}% in 1970–96 and ${f(avg(2000, 2019))}% in 2000–19`, "Real GDP growth, averages excluding the 1997–99 crisis years and the pandemic.", "growth"]);
     const mf = ctx.get("NV.IND.MANF.ZS");
-    if (mf.length > 10) { const pk = mf.reduce((a, b) => b.value > a.value ? b : a); F.push(["Structural change", `Manufacturing peaked at ${f(pk.value)}% of GDP in ${pk.label}`, `It was ${f(last(mf).value)}% in ${last(mf).label}.`, "longrun"]); }
+    if (mf.length > 10) { const pk = mf.reduce((a, b) => b.value > a.value ? b : a); F.push(["Structural change", `Manufacturing peaked at ${f(pk.value)}% of GDP in ${pk.label}`, `It was ${f(last(mf).value)}% in ${last(mf).label}.`, "industry"]); }
     const ag = ctx.get("SL.AGR.EMPL.ZS");
-    if (ag.length > 5) F.push(["Jobs", `Agriculture's share of jobs went from ${f(ag[0].value)}% to ${f(last(ag).value)}%`, `Between ${ag[0].label} and ${last(ag).label} (ILO modelled estimates).`, "longrun"]);
+    if (ag.length > 5) F.push(["Jobs", `Agriculture's share of jobs went from ${f(ag[0].value)}% to ${f(last(ag).value)}%`, `Between ${ag[0].label} and ${last(ag).label} (ILO modelled estimates).`, "agriculture"]);
     const pov = ctx.get("SI.POV.NAHC");
     if (pov.length > 3) F.push(["Poverty", `${f(last(pov).value)}% of people were below the national poverty line in ${last(pov).label}`, `The rate was ${f(pov[0].value)}% in ${pov[0].label}. The line has been revised over time.`, "people"]);
     main.querySelector("#findings").innerHTML = F.map(([k, h, b, s]) => `<a class="card finding" href="#${s}"><span class="kicker">${k}</span><h3>${h}</h3><p>${b}</p></a>`).join("");

@@ -4,7 +4,7 @@ const mean = v => v.length ? v.reduce((a, b) => a + b, 0) / v.length : null;
 const avg = (rows, col, [a, b]) => mean(rows.filter(r => +r.year >= a && +r.year <= b && r[col] !== "").map(r => +r[col]));
 
 export default {
-  id: "growth", title: "Growth",
+  id: "growth", title: "Growth", blurb: "Where growth comes from and how fast it could be",
   async render(main, ctx) {
     main.innerHTML = `<h2 class="h">Growth & productivity</h2>
       <p class="lede">Where Indonesia's growth has come from, how it compares with its neighbours, and how fast it could grow over the next decade.</p><div class="grid" id="g"></div>

@@ -1,17 +1,15 @@
 export default {
-  id: "longrun", title: "Long-run change",
+  id: "longrun", title: "Long-run change", blurb: "Two centuries of income, and when trends changed",
   async render(main, ctx) {
     main.innerHTML = `<h2 class="h">Long-run change</h2>
-      <p class="lede">How the structure of the Indonesian economy has shifted. Shading marks political eras; vertical lines mark major events (hover for details).</p>
+      <p class="lede">How incomes and living standards have changed over two centuries, and when the main trends turned. Shading marks political eras; vertical lines mark major events (hover for details). For farming, industry and services, see <a href="#industry">Sectors</a>.</p>
       <div class="grid" id="g"></div>
       <h2 class="h">Structural breaks <small>where the trend of each series changed</small></h2><div id="hm"></div><div class="panel" id="ex"></div>
       <h2 class="h">Speed of change <small>Indonesia against its region</small></h2><div class="grid" id="sp"></div>`;
     const g = main.querySelector("#g");
-    ctx.line(g, { title: "Output by sector", ids: ["NV.AGR.TOTL.ZS", "NV.IND.TOTL.ZS", "NV.IND.MANF.ZS", "NV.SRV.TOTL.ZS"], names: ["Agriculture", "Industry", "Manufacturing", "Services"], bands: true, events: true, wide: true, note: "Industry includes mining, manufacturing, utilities and construction; manufacturing is also shown separately." });
-    ctx.line(g, { title: "Jobs by sector", ids: ["SL.AGR.EMPL.ZS", "SL.IND.EMPL.ZS", "SL.SRV.EMPL.ZS"], names: ["Agriculture", "Industry", "Services"], bands: true });
-    ctx.line(g, { title: "Manufacturing: Indonesia and peers", ids: ["NV.IND.MANF.ZS"], geos: ["IDN", "THA", "VNM", "MYS"] });
-    ctx.line(g, { title: "Urbanisation", ids: ["SP.URB.TOTL.IN.ZS"], geos: ["IDN", "THA", "VNM", "PHL"] });
+    ctx.line(g, { title: "Income per person since 1815", ids: ["MPD.GDPPC"], bands: true, events: true, wide: true, note: "Historical estimates, uncertain for early years. Gaps are years without an estimate." });
     ctx.line(g, { title: "Output per worker", ids: ["SL.GDP.PCAP.EM.KD"], geos: ["IDN", "THA", "VNM", "PHL"] });
+    ctx.line(g, { title: "Life expectancy", ids: ["SP.DYN.LE00.IN"], bands: true, events: true });
 
     const [br, cat, tp, all] = await Promise.all(["breaks.json", "indicators.json", "turning_points.json", "series.csv"].map(ctx.seasc));
     const hm = main.querySelector("#hm");

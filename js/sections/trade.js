@@ -1,7 +1,7 @@
 const LALL = { PP: "Primary products", RB: "Resource-based", LT: "Low technology", MT: "Medium technology", HT: "High technology", OT: "Other" };
 const FDI = { USA: "United States", JPN: "Japan", CHN: "China", HKG: "Hong Kong", KOR: "Korea", SGP: "Singapore", MYS: "Malaysia", EU: "European Union", GBR: "United Kingdom", AUS: "Australia", IND: "India", TWN: "Taiwan", ASEAN: "ASEAN" };
 export default {
-  id: "trade", title: "Trade & investment",
+  id: "trade", title: "Trade & investment", blurb: "What Indonesia sells, to whom, and who invests",
   async render(main, ctx) {
     main.innerHTML = `<h2 class="h">Trade & investment</h2><p class="lede">What Indonesia sells to the world, with whom it trades, and who invests in it.</p><div class="grid" id="g"></div>`;
     const g = main.querySelector("#g");
@@ -17,7 +17,6 @@ export default {
         rows: X.map((r, i) => [r.partner, ctx.fmt(+r.share), M[i]?.partner || "", M[i] ? ctx.fmt(+M[i].share) : ""]) });
     }
     ctx.line(g, { title: "Trade openness", ids: ["NE.TRD.GNFS.ZS"], geos: ["IDN", "THA", "PHL", "IND"] });
-    ctx.line(g, { title: "Manufactured exports", ids: ["TX.VAL.MANF.ZS.UN"], geos: ["IDN", "THA", "VNM", "PHL"] });
     ctx.line(g, { title: "Export concentration", ids: ["TRD.HHI"], events: true, note: "Higher means exports are concentrated in fewer products." });
     ctx.line(g, { title: "Foreign direct investment", ids: ["BX.KLT.DINV.WD.GD.ZS"], geos: ["IDN", "THA", "VNM", "PHL"], subtitle: "net inflows, % of GDP", from: 1980 });
     const inv = fdi.filter(r => r.country === "IDN" && FDI[r.source]);

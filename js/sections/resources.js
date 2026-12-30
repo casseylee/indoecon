@@ -27,7 +27,6 @@ export default {
     const px = ctx.card(r, { title: "Real commodity prices", subtitle: "index, 2010 = 100, adjusted for inflation", note: "Source: World Bank commodity prices, via SEASC." }), ext = await ctx.seasc("tp_external.csv");
     ctx.lineChart(px, [{ name: "Energy", points: pts(ext, "energy") }, { name: "Other commodities", points: pts(ext, "nonenergy") }], { unit: "index", file: "commodity_prices" });
     ctx.line(r, { title: "Fuel and metal exports", ids: ["TX.VAL.FUEL.ZS.UN", "TX.VAL.MMTL.ZS.UN"], names: ["Fuels", "Ores and metals"], bands: true });
-    ctx.line(r, { title: "Electricity from coal", ids: ["EG.ELC.COAL.ZS"], geos: ["IDN", "VNM", "PHL", "THA"] });
 
     const m = (pol?.measures || []).filter(x => x.economies?.includes("IDN"));
     if (m.length) ctx.table(p, { title: "Recent mineral trade measures", note: `Compiled by SEASC, as of ${pol.asof}. Check the source before relying on a row.`, wide: true, head: ["Date", "Measure", "Status", "Source"], rows: m.map(x => [x.date, `<strong>${x.type}</strong> (${x.by}). ${x.what}`, x.status, link(x.url, x.source)]) });

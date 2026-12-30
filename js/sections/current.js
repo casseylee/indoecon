@@ -1,5 +1,5 @@
 export default {
-  id: "current", title: "Current conditions",
+  id: "current", title: "Current conditions", blurb: "Output, prices, trade, credit and the rupiah this year",
   render(main, ctx) {
     main.innerHTML = `<h2 class="h">Current conditions</h2>
       <p class="lede">Quarterly and monthly indicators of activity, prices, trade, credit and the rupiah. Growth rates compare with the same period a year earlier.</p><div class="grid" id="g"></div>`;

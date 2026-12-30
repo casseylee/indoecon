@@ -23,8 +23,8 @@ const SITE = "Indonesia Economic Observatory";
 // The menu: parts, each with its pages. A part with one page has no second row.
 export const PARTS = [
   { title: "Home", pages: [home] },
-  { title: "Overview", pages: [current, growth, longrun, trade] },
-  { title: "History", pages: [colonial, neworder, crisis] },
+  { title: "Economy today", pages: [current, growth, trade] },
+  { title: "History", pages: [colonial, neworder, crisis, longrun] },
   { title: "Institutions & policy", pages: [decentral, macro, institutions] },
   { title: "Sectors", pages: [resources, agriculture, industry] },
   { title: "Challenges", pages: [people, climate] },
@@ -54,9 +54,9 @@ export function parseCSV(text) {
 const grab = (path, as) => fetch(path, { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(path); return r[as](); });
 
 async function load() {
-  const [cat, events, csv, meta] = await Promise.all([
+  const [cat, events, csv, meta, summaries] = await Promise.all([
     grab("data/indicators.json", "json"), grab("data/events.json", "json"), grab("data/series.csv", "text"),
-    grab("data/meta.json", "json").catch(() => null)]);
+    grab("data/meta.json", "json").catch(() => null), grab("data/summaries.json", "json").catch(() => null)]);
   const byKey = new Map();
   for (const r of parseCSV(csv)) {
     const k = r.indicator + "|" + r.geo;
@@ -64,7 +64,7 @@ async function load() {
     byKey.get(k).push({ x: xOf(r.period), label: r.period, value: +r.value });
   }
   for (const a of byKey.values()) a.sort((p, q) => p.x - q.x);
-  return { cat, events, meta, byKey, ind: Object.fromEntries(cat.indicators.map(s => [s.id, s])) };
+  return { cat, events, meta, summaries, byKey, ind: Object.fromEntries(cat.indicators.map(s => [s.id, s])) };
 }
 
 function makeCtx(D) {
@@ -104,6 +104,20 @@ function makeCtx(D) {
   return ctx;
 }
 
+// Fills the {tokens} of a page summary with values from the data; see "help" in data/summaries.json.
+const QTR = ["first", "second", "third", "fourth"];
+const spell = p => p.includes("Q") ? `the ${QTR[p.slice(-1) - 1]} quarter of ${p.slice(0, 4)}` : p.length === 7 ? new Date(p + "-15T00:00:00Z").toLocaleString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" }) : p;
+export function summary(ctx, id) {
+  const text = ctx.summaries?.pages[id];
+  if (!text) return "";
+  const body = text.replace(/\{([\w.]+)(?::([A-Z]{3}))?(?:([#])|@([\w-]+)|~(\d+))?\}/g, (all, ind, geo, date, at, back) => {
+    const a = ctx.get(ind, geo), p = at ? a.find(q => q.label === at) : a.at(-1 - (+back || 0));
+    if (!p) { console.error("summary", id, all); return "–"; }
+    return date ? spell(p.label) : ctx.fmt(p.value);
+  });
+  return `<div class="card summary"><h3>What the data show</h3><p>${body}</p><small class="muted">Text written in ${ctx.summaries.written}. Most recent figures update with the data.</small></div>`;
+}
+
 async function main() {
   const el = document.getElementById("main");
   let D;
@@ -124,7 +138,9 @@ async function main() {
     const box = document.createElement("div");
     el.replaceChildren(box);
     scrollTo(0, 0);
-    Promise.resolve(sec.render(box, ctx, rest.map(decodeURIComponent))).catch(e => { console.error(e); box.insertAdjacentHTML("beforeend", `<p class="empty">Part of this page could not be drawn.</p>`); });
+    const done = sec.render(box, ctx, rest.map(decodeURIComponent));
+    box.querySelector(".lede")?.insertAdjacentHTML("afterend", summary(ctx, sec.id));
+    Promise.resolve(done).catch(e => { console.error(e); box.insertAdjacentHTML("beforeend", `<p class="empty">Part of this page could not be drawn.</p>`); });
   };
   addEventListener("hashchange", route);
   route();
